@@ -1,0 +1,16 @@
+.git
+render/_build
+render/_out
+render/__pycache__
+render/*.exe
+render/*.spec
+render/*.service
+样张
+海报样张
+.screenshots
+_staging_pkg
+.trae-html-share-packages
+*.docx
+*.bat
+*.ps1
+*.md

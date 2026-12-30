@@ -1,0 +1,23 @@
+version: "3.8"
+services:
+  poster-studio:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-python:3.12.7-slim-bookworm}
+        DEBIAN_MIRROR: ${DEBIAN_MIRROR:-deb.debian.org}
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.org/simple}
+    image: poster-studio:latest
+    container_name: poster-studio
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    shm_size: "1gb"
+    environment:
+      POSTER_HOST: 0.0.0.0
+      POSTER_PORT: 8787
+      POSTER_BROWSER: /usr/bin/chromium
+      POSTER_MAX_CONCURRENT: 2
+    # 可选：把导出临时文件挂到宿主机，方便清理 _out 累积
+    # volumes:
+    #   - ./data/out:/app/render/_out

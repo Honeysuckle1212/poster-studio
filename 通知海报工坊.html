@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>通知海报工坊 - 内网通知海报制作（离线版）</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app">
+ <div id="topbar">
+  <div class="logo"></div>
+  <h1>通知海报工坊</h1>
+  <span class="tag">离线可用 · 免安装 · 一键导出长图</span>
+  <span class="hint">内容严格按文档编辑，选风格 → 改文字 → 放图片 → 导出PNG</span>
+ </div>
+ <div id="main">
+  <aside id="panel">
+   <div class="grp">
+    <h3>版面类型</h3>
+    <div class="row"><label>类型</label><div class="ctl">
+     <select id="fMode"><option value="doc">公文长图（原版式）</option><option value="poster">精修海报（竖版 / 易拉宝）</option></select>
+    </div></div>
+    <div class="row" id="gSpecRow" style="display:none;"><label>海报规格</label><div class="ctl">
+     <select id="fSpec"><option value="v">竖版 1080×1620（门户/群内发布）</option><option value="e">易拉宝 1000×2500（展架打印）</option></select>
+    </div></div>
+   </div>
+
+   <div id="posterPanel" style="display:none;"></div>
+
+   <div class="grp" id="gTheme">
+    <h3>一、风格模板（同类通知固定一种风格）</h3>
+    <div class="themes" id="themes"></div>
+   </div>
+
+   <div class="grp" id="gLayout">
+    <h3>二、版面设置</h3>
+    <div class="row"><label>画布宽度</label><div class="ctl">
+     <select id="fWidth"><option value="900">900 px（门户窄栏）</option><option value="1080" selected>1080 px（推荐）</option><option value="1200">1200 px</option><option value="1440">1440 px（超清）</option></select>
+    </div></div>
+    <div class="row"><label>正文字号</label><div class="ctl"><input type="range" id="fBody" min="22" max="38" step="1" value="28"><span class="val" id="vBody">28</span></div></div>
+    <div class="row"><label>行距</label><div class="ctl"><input type="range" id="fLh" min="1.5" max="2.1" step="0.05" value="1.75"><span class="val" id="vLh">1.75</span></div></div>
+    <div class="row"><label>区块样式</label><div class="ctl">
+     <select id="fCard"><option value="card">卡片（圆角投影）</option><option value="solid">色块（浅色底）</option><option value="plain">裸排（无容器）</option></select>
+    </div></div>
+    <div class="row"><label>正文对齐</label><div class="ctl">
+     <select id="fAlign"><option value="justify">两端对齐（公文推荐）</option><option value="left">左对齐</option><option value="center">居中</option><option value="right">右对齐</option></select>
+    </div></div>
+    <div class="row"><label>首行缩进</label><div class="ctl">
+     <select id="fIndent"><option value="indent">缩进2字符（公文）</option><option value="none">不缩进</option></select>
+    </div></div>
+    <div class="row"><label>强调色</label><div class="ctl"><input type="color" id="fAccent" value="#2f7ef0"><button class="minibtn" id="btnAccentReset" style="margin-left:6px;">随风格</button></div></div>
+   </div>
+
+   <div class="grp" id="gTitle">
+    <h3>三、标题与导语</h3>
+    <div class="row"><label>眉标</label><div class="ctl"><input type="text" id="fEyebrow" placeholder="可留空（如需顶部小字）"></div></div>
+    <div class="row"><label>主标题行1</label><div class="ctl"><input type="text" id="fT1"></div></div>
+    <div class="row"><label>主标题行2</label><div class="ctl"><input type="text" id="fT2" placeholder="可留空"></div></div>
+    <div class="row"><label>称谓</label><div class="ctl"><input type="text" id="fSal"></div></div>
+    <div class="row" style="align-items:flex-start;"><label style="padding-top:6px;">导语</label><div class="ctl"><textarea id="fLead"></textarea></div></div>
+   </div>
+
+   <div class="grp" id="gBlocks">
+    <h3>四、内容区块（可增删、上下移动）</h3>
+    <div id="blocks"></div>
+    <div class="addbar">
+     <button class="minibtn" data-add="heading">＋章节标题</button>
+     <button class="minibtn" data-add="paragraph">＋正文段落</button>
+     <button class="minibtn" data-add="kv">＋条目卡</button>
+     <button class="minibtn" data-add="list">＋列表</button>
+     <button class="minibtn" data-add="table">＋表格</button>
+     <button class="minibtn" data-add="callout">＋重点提示</button>
+     <button class="minibtn" data-add="image">＋图片</button>
+     <button class="minibtn" data-add="note">＋附注</button>
+     <button class="minibtn" data-add="divider">＋分割线</button>
+    </div>
+   </div>
+
+   <div class="grp" id="gFooter">
+    <h3>五、落款</h3>
+    <div class="row"><label>落款单位</label><div class="ctl"><input type="text" id="fOrg"></div></div>
+    <div class="row"><label>落款日期</label><div class="ctl"><input type="text" id="fDate"></div></div>
+   </div>
+
+   <div class="grp" id="gExport">
+    <h3 id="gExportTitle">六、导出与复用</h3>
+    <button class="btn pri" id="btnPng">导出 PNG 图片（发布用）</button>
+    <button class="btn pri" id="btnPngHD" style="background:#0f7a5c;border-color:#0f7a5c;">导出高清图（样片版式 · 2 倍）</button>
+    <button class="btn pri" id="btnPngHDL" style="display:none;background:#0f7a5c;border-color:#0f7a5c;">导出高清 PNG（无损，体积随画面复杂度而定）</button>
+    <div class="kvnote" style="margin:-2px 0 8px;">高清导出需先双击 render 目录下的 poster-render.exe（免装 Python；或用 启动渲染服务.bat）。未启动时会提示并自动改用普通导出。</div>
+    <button class="btn pri j" id="btnJpg">导出 JPG 图片（体积更小）</button>
+    <div class="row2">
+     <button class="btn" id="btnExample">载入NQMS示例</button>
+     <button class="btn" id="btnClear">清空重写</button>
+    </div>
+    <div class="row2">
+     <button class="btn" id="btnSaveJson">导出方案JSON</button>
+     <button class="btn" id="btnLoadJson">导入方案JSON</button>
+    </div>
+    <button class="btn" id="btnHelp">使用说明 / 系统兼容说明</button>
+    <input type="file" id="fileJson" accept=".json,application/json" style="display:none">
+   </div>
+
+   <div id="status">就绪。提示：在正文框里可直接回车分段；截图可直接 Ctrl+V 粘贴进图片区块。</div>
+  </aside>
+
+  <section id="stage"><canvas id="cv" width="1080" height="1600"></canvas></section>
+ </div>
+</div>
+
+<div id="help">
+ <div class="box">
+  <button class="close" id="helpClose">×</button>
+  <h2>通知海报工坊 · 使用与兼容说明</h2>
+  <h4>一、这是什么</h4>
+  <p>一个<strong>纯本地网页小工具</strong>（一个 HTML + css/js 文件夹）：双击 HTML 用浏览器打开即可使用，<strong>无需安装任何软件、无需联网、无需管理员权限</strong>，所有处理（排版、导出图片）都在本机浏览器内完成，内网环境可直接使用。分发时请把整个“通知海报工坊”文件夹一起拷贝。</p>
+  <h4>二、三步出图</h4>
+  <ul>
+   <li>选风格 → 左侧修改文字（内容请与红头文件/通知原稿保持一致）→ 需要时上传截图（支持 Ctrl+V 粘贴截图）；</li>
+   <li>点“导出PNG图片”，得到的即为可直接发布的长图；</li>
+   <li>上传到内网“通知发布”板块即可。</li>
+  </ul>
+  <h4>三、风格与通知类型对应（建议全单位统一）</h4>
+  <table>
+   <tr><th>通知类型</th><th>推荐风格</th></tr>
+   <tr><td>系统 / 平台发布通知（如 NQMS 看板上线）</td><td>航天蓝·系统发布、深空青·数据发布、星云紫·数智发布</td></tr>
+   <tr><td>信息化安全保密常识</td><td>保密红·安全警示</td></tr>
+   <tr><td>档案 / 节假日值班通知</td><td>值班暖橙·保障</td></tr>
+   <tr><td>党政 / 党务通知</td><td>党政红·公文风</td></tr>
+   <tr><td>正式发文 / 带文号通知</td><td>藏青金·正式公文</td></tr>
+   <tr><td>严肃事项 / 人事与制度类</td><td>石墨红章·极简</td></tr>
+   <tr><td>日常简报 / 活动与温馨提示</td><td>清新薄荷·简报</td></tr>
+   <tr><td>喜报 / 表彰 / 文体活动</td><td>落日橙红·喜报</td></tr>
+   <tr><td>重磅发布 / 年度成果</td><td>极光炫彩·重磅</td></tr>
+   <tr><td>一般性事务通知</td><td>简约白·通用</td></tr>
+   <tr><td>培训 / 会议安排</td><td>杂志编辑风、简报卡片风、柔光渐变风</td></tr>
+   <tr><td>制度 / 规范发布</td><td>公文红头风、杂志编辑风、线框工程风</td></tr>
+   <tr><td>人事 / 任免公示</td><td>公文红头风、杂志编辑风、线框工程风</td></tr>
+   <tr><td>应急 / 安全检查</td><td>冲击大字风、科技风、线框工程风</td></tr>
+   <tr><td>图文知识科普 / 学习宣传</td><td>杂志编辑风（默认）、简报卡片风、柔光渐变风</td></tr>
+   <tr><td>文体活动 / 报名通知</td><td>活泼拼贴风、璀璨渐变风、冲击大字风</td></tr>
+  </table>
+  <h4>三之二、对齐与缩进</h4>
+  <ul>
+   <li>“版面设置 → 正文对齐 / 首行缩进”是<b>全局默认</b>，公文建议用“两端对齐 + 缩进2字符”；</li>
+   <li>每个“正文段落”区块可单独设置对齐与缩进（默认跟随版面设置），适合居中的时间地点、右对的报名方式等；</li>
+   <li>“条目卡”默认内容居中，<b>每个条目</b>可单独设置对齐与缩进（默认跟随条目卡）；</li>
+   <li><b>区块排序</b>：按住区块标题条（⠿）上下拖动即可，蓝线指示落点；↑↓ 按钮仍可用。</li>
+  </ul>
+  <h4>四、复用与批量</h4>
+  <ul>
+   <li><span class="mono">导出方案JSON</span>：把当前整篇海报（文字+图片+设置）存成一个文件；下次<span class="mono">导入方案JSON</span>后改文字即可，适合“同类通知固定版式”；</li>
+   <li>浏览器会自动暂存当前内容，误关页面后重新打开可继续；</li>
+   <li>需要更高清的图，把“画布宽度”调到 1440 再导出。</li>
+  </ul>
+  <h4>五、操作系统与浏览器兼容</h4>
+  <table>
+   <tr><th>系统</th><th>使用方式</th></tr>
+   <tr><td>Windows 7</td><td>建议用 Chrome / Edge 较新版本打开；系统自带 IE11 不可用</td></tr>
+   <tr><td>Windows XP</td><td>系统自带 IE8 不可用，请安装 Chrome（最后支持版 49+）或 Firefox（52+）后打开；绿色版浏览器免安装亦可</td></tr>
+   <tr><td>银河麒麟 V10</td><td>自带浏览器或 Firefox / Chrome 直接打开即可；如为龙芯/飞腾/鲲鹏版均不受影响（纯网页，不依赖 CPU 架构）</td></tr>
+   <tr><td>内网受限环境</td><td>完全离线运行，无任何外部网络请求；文件可经内网邮件/即时通讯分发</td></tr>
+  </table>
+  <p style="margin-top:10px;color:#7b8ba1;">说明：不需要“一键安装客户端”。常见打包方式（Electron 等）不支持 XP，且在麒麟上需按 CPU 架构分别打包、在域管内网还需要管理员安装权限——纯静态网页方案三套系统通吃，后续升级替换整个文件夹即可。</p>
+ </div>
+</div>
+
+<!-- 按依赖顺序加载：内置资源 → 基础工具 → 配色 → 海报引擎 → 公文引擎 → 界面 -->
+<script src="js/00-assets.js"></script>
+<script src="js/01-core.js"></script>
+<script src="js/02-themes.js"></script>
+<script src="js/04-poster.js"></script>
+<script src="js/03-doc.js"></script>
+<script src="js/05-ui.js"></script>
+</body>
+</html>

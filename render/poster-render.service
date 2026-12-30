@@ -1,0 +1,21 @@
+[Unit]
+Description=通知海报工坊 渲染服务
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# 按实际部署目录修改（建议使用英文路径，避免 systemd 中文路径转义问题）
+WorkingDirectory=/opt/poster-studio/render
+Environment=POSTER_HOST=0.0.0.0
+Environment=POSTER_PORT=8787
+Environment=POSTER_MAX_CONCURRENT=2
+# 无桌面环境时使用 chrome-headless-shell（解压目录按实际路径修改）
+Environment=POSTER_BROWSER=/opt/poster-studio/chrome-headless-shell/chrome-headless-shell
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/poster-studio/venv/bin/python /opt/poster-studio/render/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

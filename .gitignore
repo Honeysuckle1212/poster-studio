@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 构建产物与可执行文件
+render/_build/*
+!render/_build/*.spec
+render/_out/
+render/_profile/
+render/*.exe
+*.tar
+*.tar.gz
+
+# 本地生成 / 临时目录
+.screenshots/
+_staging_pkg/
+.trae-html-share-packages/
+
+# 大体积样张（需要时再单独归档）
+样张/
+海报样张/
+
+# 系统文件
+.DS_Store
+Thumbs.db
