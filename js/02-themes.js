@@ -132,7 +132,7 @@ var POSTER_THEMES=[
 {id:'mission',name:'航天橙',use:'重大项目 / 任务动员（航天气质）',light:false,c0:'#0E2C4E',c1:'#030B14',ac:'#FF7A30',ac2:'#FFC53D',decor:'rays',recStyle:'gala',
  opt:{cx:0.82,cy:-0.06,rx:1.20,ry:0.72,stop:0.52}},
 
-{id:'biz',name:'明亮商务',use:'常规业务 / 对外通报（通用白底）',light:true,c0:'#F4F9FF',c1:'#E6EFFC',ac:'#2F7EF0',ac2:'#7FB5FF',ink:'#0B2540',decor:'none',recStyle:'tech',
+{id:'biz',name:'明亮商务',use:'常规业务 / 对外通报（通用白底）',light:true,c0:'#F4F9FF',c1:'#E6EFFC',ac:'#2F7EF0',ac2:'#7FB5FF',ink:'#0B2540',decor:'grid',recStyle:'tech',
  opt:{bg:'linear',deg:172,stop:0.48},over:{line:'rgba(24,64,140,0.15)'}},
 
 {id:'light',name:'清透青',use:'内部简报 / 温馨提示（清爽白底）',light:true,c0:'#F1F6FB',c1:'#EAF3F8',ac:'#0EA5B7',ac2:'#38BDF8',ink:'#0E2B3A',decor:'waves',recStyle:'editorial',
@@ -145,7 +145,7 @@ var POSTER_THEMES=[
 {id:'red',name:'红金庄重',use:'表彰 / 重要事项（红金仪式感）',light:false,c0:'#9B1B22',c1:'#4F090E',ac:'#D8B36A',ac2:'#F2CC6B',decor:'rays',recStyle:'gala',
  opt:{cx:0.5,cy:-0.04,rx:1.10,ry:0.64,stop:0.55}},
 
-{id:'mono',name:'极简黑白',use:'严肃制度 / 人事类（无彩色）',light:true,c0:'#FFFFFF',c1:'#EDEDE9',ac:'#121212',ac2:'#555555',ink:'#121212',decor:'none',recStyle:'editorial',
+{id:'mono',name:'极简黑白',use:'严肃制度 / 人事类（无彩色）',light:true,c0:'#FFFFFF',c1:'#EDEDE9',ac:'#121212',ac2:'#555555',ink:'#121212',decor:'grid',recStyle:'editorial',
  opt:{bg:'linear',deg:170,stop:0.60},over:{cap:'rgba(18,18,18,0.60)',num:'rgba(18,18,18,0.90)'}},
 
 {id:'blueprint',name:'工程蓝图',use:'工程 / 技术方案（蓝图感）',light:false,c0:'#0F5493',c1:'#062A4E',ac:'#7FD8FF',ac2:'#3E8FD8',decor:'grid',recStyle:'tech',
@@ -169,7 +169,7 @@ var POSTER_THEMES=[
 {id:'sage',name:'鼠尾草绿',use:'培训学习 / 健康与环保（自然清新）',light:true,c0:'#F3F8F2',c1:'#E1EDE0',ac:'#4C8C63',ac2:'#8FBF9A',ink:'#1E3227',decor:'waves',recStyle:'editorial',
  opt:{bg:'linear',deg:170,stop:0.58}},
 
-{id:'sand',name:'暖沙金',use:'制度规范 / 正式通知（温润稳重）',light:true,c0:'#FAF5EA',c1:'#F0E6D2',ac:'#B08833',ac2:'#D9B25C',ink:'#3A2F1E',decor:'none',recStyle:'official',
+{id:'sand',name:'暖沙金',use:'制度规范 / 正式通知（温润稳重）',light:true,c0:'#FAF5EA',c1:'#F0E6D2',ac:'#B08833',ac2:'#D9B25C',ink:'#3A2F1E',decor:'grid',recStyle:'official',
  opt:{bg:'linear',deg:172,stop:0.55}},
 
 {id:'lilac',name:'丁香紫',use:'青年 / 创新 / 文体活动（轻盈雅致）',light:true,c0:'#F6F3FE',c1:'#E8E2FA',ac:'#7B5CD6',ac2:'#C4B5FD',ink:'#2C2340',decor:'halftone',recStyle:'soft',
@@ -184,7 +184,7 @@ var POSTER_THEMES=[
 {id:'plum',name:'绯夜梅',use:'人事 / 制度 / 专题发布（深沉雅致）',light:false,c0:'#3B1226',c1:'#0A0308',ac:'#F472B6',ac2:'#C084FC',decor:'stars',recStyle:'editorial',
  opt:{cx:0.30,cy:-0.08,rx:1.15,ry:0.68,stop:0.55}},
 
-{id:'mist',name:'雾霭蓝',use:'阅读 / 文化 / 通用通知（高级灰蓝）',light:true,c0:'#F2F5F8',c1:'#DCE4EC',ac:'#5B7C99',ac2:'#93B4CC',ink:'#22303E',decor:'none',recStyle:'editorial',
+{id:'mist',name:'雾霭蓝',use:'阅读 / 文化 / 通用通知（高级灰蓝）',light:true,c0:'#F2F5F8',c1:'#DCE4EC',ac:'#5B7C99',ac2:'#93B4CC',ink:'#22303E',decor:'grid',recStyle:'editorial',
  opt:{bg:'linear',deg:170,stop:0.55}}
 ];
 
