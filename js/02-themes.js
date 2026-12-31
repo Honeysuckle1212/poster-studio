@@ -281,7 +281,7 @@ function getPTheme(id){
 
 /* Canvas 主题 → 高清导出（template.html）格式：bg 转 CSS 渐变串、panel 摊平 */
 function posterThemeExport(T,W,H){
- function stopsCss(st){var a=[],i;for(i=0;i<st.length;i++)a.push(Math.round(st[i][0]*100)+'% '+st[i][1]);return a.join(',');}
+ function stopsCss(st){var a=[],i;for(i=0;i<st.length;i++)a.push(st[i][1]+' '+Math.round(st[i][0]*100)+'%');return a.join(',');}
  var bg;
  if(T.bg&&T.bg.t==='radial'){
   bg='radial-gradient('+Math.round(T.bg.rx*W)+'px '+Math.round(T.bg.ry*H)+'px at '+Math.round(T.bg.cx*W)+'px '+Math.round(T.bg.cy*H)+'px,'+stopsCss(T.bg.stops)+')';
