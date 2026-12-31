@@ -421,10 +421,13 @@ function pMaskF(y,H){
 function pDecor(p,T){
  var d=(p&&p.decor)||'auto';
  if(d==='auto')d=T.decor||'grid';
+ if(d==='none')return 'none';
  return PDRAW[d]?d:'grid';
 }
 /* 各装饰包：只用当前配色 T.ac/T.ac2/T.grid/T.ring/T.glow，保证「换配色=换装饰颜色」 */
 var PDRAW={
+ /* 极简无装饰：与模板 decor:'none' 一致，避免预览回退成网格而导出无装饰 */
+ none:function(){},
  /* 网格主环（原科技风） */
  grid:function(c,T,L,s){
   var gs=s.gridSize,gc=c.createLinearGradient(0,0,0,L.H),i;
